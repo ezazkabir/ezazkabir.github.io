@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="ServiceNow scoped application case study: facilities repair requests, impact-based priority, assignment, SLAs, duplicate detection, security and automated testing." name="description"/><meta content="#142538" name="theme-color"/><meta content="website" property="og:type"/><meta content="Facilities Service Management | ServiceNow Case Study | Ezaz Kabir" property="og:title"/><meta content="ServiceNow scoped application case study: facilities repair requests, impact-based priority, assignment, SLAs, duplicate detection, security and automated testing." property="og:description"/><meta content="https://ezazkabir.com/projects/facilities-service-management/" property="og:url"/><meta content="light" name="color-scheme"/><link href="https://ezazkabir.com/projects/facilities-service-management/" rel="canonical"/><link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml"/><link href="../../assets/site.css" rel="stylesheet"/><title>Facilities Service Management | ServiceNow Case Study | Ezaz Kabir</title></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="container nav"><a aria-label="Ezaz Kabir — home" class="brand" href="../../index.html"><span aria-hidden="true" class="mark">EK</span>Ezaz Kabir</a><nav aria-label="Main navigation" class="nav-links"><a href="../../index.html">Home</a><a href="../../projects/outage-shield/index.html">Outage Shield</a><a aria-current="page" href="index.html">Facilities Service Management</a><a href="../../index.html#contact">Contact</a></nav></div></header><main id="main">
+<div class="container breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span>Projects<span aria-hidden="true">/</span>Facilities Service Management</div>
+<section class="project-hero"><div class="container">
+<p class="eyebrow">ServiceNow case study · Release 1.0.0 · December 2026</p>
+<h1>Facilities Service Management</h1>
+<p class="lede">From a self-service maintenance request to automated assessment, specialist routing, SLA monitoring and controlled resolution. An independently designed and tested ServiceNow scoped application.</p>
+<div class="actions"><a class="btn btn-primary" href="#evidence">View application evidence</a><a class="btn btn-secondary" href="../../index.html#contact">Get in touch</a></div>
+<div class="meta-row"><span><b>Platform:</b> ServiceNow PDI</span><span><b>Application:</b> Scoped; Task-extended</span><span><b>Scope:</b> Independent build and validation</span></div>
+<div class="notice"><strong>Evidence boundary:</strong> This is a self-directed Personal Developer Instance project. It demonstrates practical platform implementation and testing, not a production deployment or commercial ServiceNow implementation.</div>
+</div></section>
+<section class="section section-soft"><div class="container content-grid"><div>
+<p class="eyebrow">01 / The problem</p><h2>Make facilities repair requests consistent and traceable.</h2>
+<p>Maintenance teams need enough information to assess urgency, identify the correct team and keep requesters informed. Without a structured workflow, faults can be poorly prioritised, duplicated or closed without meaningful resolution evidence.</p>
+<p>I built Facilities Service Management to apply repeatable decisions to request intake and preserve human judgement for duplicate triage and recurring-fault Problem investigation.</p>
+<h3 style="margin-top:30px">My responsibilities</h3><p>Requirements and workflow design, table and data model, Record Producer, Business Rules and Script Includes, access controls, assignment and SLA configuration, functional and negative testing, ATF and release packaging.</p>
+</div><aside class="key-facts"><h3>Implementation snapshot</h3><dl>
+<dt>Core record</dt><dd>Facilities Repair table extending Task</dd>
+<dt>Intake</dt><dd>Self-service Record Producer with guided categories and safety questions</dd>
+<dt>Assessment</dt><dd>Automated impact, urgency and P1–P5 priority</dd>
+<dt>Operational controls</dt><dd>Routing, response/resolution SLAs, duplicate and recurrence checks</dd>
+<dt>Evidence</dt><dd>Nine assessment scenarios passed; two-step ATF passed; ACL and lifecycle tests</dd>
+</dl></aside></div></section>
+<section class="section"><div class="container narrow">
+<p class="eyebrow">02 / Workflow</p><h2>From reporting to controlled resolution</h2>
+<ol class="steps">
+<li><div><strong>Report the fault</strong><p>Requesters provide a description, location, equipment (where applicable), category, affected area, safety risk and workaround status.</p></div></li>
+<li><div><strong>Calculate impact, urgency and priority</strong><p>Server-side assessment applies a consistent priority matrix. Reported safety risks trigger an emergency P1 override.</p></div></li>
+<li><div><strong>Route and track</strong><p>Assignment Rules select Electrical, Plumbing, HVAC, General Facilities or Facilities Triage; response and resolution SLAs are attached by priority.</p></div></li>
+<li><div><strong>Investigate duplicates and recurrence</strong><p>Possible duplicates are routed for review; a 90-day recurring-fault warning provides context for authorised, agent-controlled Problem linking or creation.</p></div></li>
+<li><div><strong>Resolve and communicate</strong><p>Closure requires a resolution code and close notes. Request acknowledgement and closure emails are generated through native notifications.</p></div></li>
+</ol></div></section>
+<section class="section section-soft"><div class="container">
+<p class="eyebrow">03 / Design decisions</p><h2>Automation with explicit governance</h2>
+<div class="policy-grid">
+<article class="policy"><span class="risk">Assessment</span><h3>Calculated priority</h3><p>Impact and urgency are derived from requester inputs; priority is not manually overridden on the repair form.</p></article>
+<article class="policy"><span class="risk">Security</span><h3>ACL-enforced access</h3><p>Requesters see their own records; technicians are limited to assigned groups. Direct-record access was tested.</p></article>
+<article class="policy"><span class="risk">Correlation</span><h3>Human-reviewed duplicates</h3><p>Possible duplicates are flagged for triage. Recurrence helps identify patterns without automatically creating Problems.</p></article>
+<article class="policy"><span class="risk">Lifecycle</span><h3>SLA and closure rules</h3><p>Priority changes switch SLA definitions; direct closure stops response and resolution SLAs after regression correction.</p></article>
+</div></div></section>
+<section class="section" id="evidence"><div class="container">
+<div class="section-header"><div><p class="eyebrow">04 / Application evidence</p><h2>Working interface and test results</h2></div><p>Actual screenshots from the ServiceNow PDI. Open an image to inspect it in full resolution.</p></div>
+<div class="evidence-grid">
+<article class="evidence-card"><div class="evidence-picture"><a href="../../assets/screenshots/fsm-self-service-request.png" rel="noopener noreferrer" target="_blank"><img alt="Populated Report a Facilities Fault record producer with HVAC fault, affected area and safety assessment" loading="lazy" src="../../assets/screenshots/fsm-self-service-request.png"/></a></div><div class="evidence-body"><p class="figure-num">Evidence 01 · Request intake</p><h3>Self-service fault reporting</h3><p>A guided Record Producer captures the reported HVAC failure, location, fault category, affected area, safety risk and workaround availability.</p><a class="view" href="../../assets/screenshots/fsm-self-service-request.png" rel="noopener noreferrer" target="_blank">View full screenshot ↗</a></div></article>
+<article class="evidence-card"><div class="evidence-picture"><a href="../../assets/screenshots/fsm-priority-assignment-slas.png" rel="noopener noreferrer" target="_blank"><img alt="Facilities Repair FMR0001045 showing medium impact and urgency, P3 priority, HVAC assignment and matching SLAs" loading="lazy" src="../../assets/screenshots/fsm-priority-assignment-slas.png"/></a></div><div class="evidence-body"><p class="figure-num">Evidence 02 · Workflow configuration</p><h3>Assessment, assignment and SLAs</h3><p>FMR0001045 demonstrates Impact 2, Urgency 2, Priority P3, FSM - HVAC routing and active P3 response/resolution SLAs.</p><a class="view" href="../../assets/screenshots/fsm-priority-assignment-slas.png" rel="noopener noreferrer" target="_blank">View full screenshot ↗</a></div></article>
+<article class="evidence-card"><div class="evidence-picture"><a href="../../assets/screenshots/fsm-atf-test-results.png" rel="noopener noreferrer" target="_blank"><img alt="ServiceNow Automated Test Framework result showing successful Record Insert and Record Validation steps" loading="lazy" src="../../assets/screenshots/fsm-atf-test-results.png"/></a></div><div class="evidence-body"><p class="figure-num">Evidence 03 · Automated regression</p><h3>ATF: both steps passed</h3><p>A reusable server-side test inserts a repair, validates calculated Impact, Urgency, Priority and Emergency values, and rolls back its test data.</p><a class="view" href="../../assets/screenshots/fsm-atf-test-results.png" rel="noopener noreferrer" target="_blank">View full screenshot ↗</a></div></article>
+</div></div></section>
+<section class="section section-soft"><div class="container"><p class="eyebrow">05 / Testing and lessons</p><h2>Evidence-led release validation</h2>
+<div class="integrity"><div class="integrity-grid"><div><h3>Verified in the PDI</h3><ul>
+<li>Nine assessment scenarios passed (9/9), including emergency override.</li>
+<li>Priority recalculation and matching SLA changes verified.</li>
+<li>Mandatory resolution fields prevented incomplete closure.</li>
+<li>Requester and manager permissions tested; technician group access controls validated.</li>
+<li>ATF Record Insert and Record Validation passed (2/2 steps).</li>
+<li>Record Producer choice-value mismatch corrected and retested end to end.</li>
+</ul></div><div><h3>Evidence boundaries</h3><ul>
+<li>No separate Production deployment or enterprise rollout.</li>
+<li>Outbound email generation checked, not external recipient delivery.</li>
+<li>Automated coverage is representative, not exhaustive.</li>
+<li>Installation into a separate instance remains untested.</li>
+<li>Test and reference data may require separate migration.</li>
+</ul></div></div></div>
+<h3 style="margin-top:26px">A defect that improved the design</h3>
+<p>Regression testing found that response SLAs remained open when users closed repairs directly from Open. I updated the P1–P5 response stop conditions and retested direct closure: both response and resolution SLAs completed. Later, a portal submission exposed a mismatch between the Record Producer value <code>multiple_rooms</code> and the table's <code>multiple_rooms_department</code> choice. Aligning the choice mapping and retaining compatible assessment logic restored the end-to-end flow.</p>
+</div></section>
+<section class="section"><div class="container narrow"><p class="eyebrow">06 / Release practices</p><h2>Versioned, tested and documented</h2>
+<p>The scoped application was committed to a GitHub source-control branch and reviewed through a pull request into <code>main</code>. Release 1.0.0 was packaged using ServiceNow's Publish to Update Set facility and an XML export. These are configuration distribution and recovery aids, not full instance backups.</p>
+<p class="muted">The project demonstrates hands-on ServiceNow implementation, administration and testing in a PDI. It does not claim commercial ServiceNow delivery experience.</p>
+<div class="actions"><a class="btn btn-primary" href="../../index.html#contact">Get in touch</a><a class="btn btn-secondary" href="../../projects/outage-shield/index.html">Explore Outage Shield</a></div>
+</div></section>
+</main><footer class="site-footer"><div class="container footer-inner"><p>© 2026 Ezaz Kabir · Independent ServiceNow portfolio · West London, UK</p><div class="footer-links"><a href="../../index.html#contact">Contact</a><a href="https://www.linkedin.com/in/ezazkabir/" rel="noopener noreferrer" target="_blank">LinkedIn</a><a href="https://github.com/ezazkabir" rel="noopener noreferrer" target="_blank">GitHub</a></div></div></footer></body></html>
